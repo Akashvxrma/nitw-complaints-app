@@ -42,11 +42,12 @@ function Deadline({ id }: { id: string }) {
   );
 }
 
+/** The addresses are signed, so the file name is followed by a query. */
 function Evidence({ paths }: { paths: Sent['evidence'] }) {
   return (
     <div className="outcome-prints">
       {paths.map((path) =>
-        /\.(mp4|webm)$/.test(path) ? (
+        /\.(mp4|webm)(\?|$)/.test(path) ? (
           <video key={path} src={new URL(path, apiBaseUrl).href} controls playsInline />
         ) : (
           <img key={path} src={new URL(path, apiBaseUrl).href} alt="Uploaded evidence" />
