@@ -14,7 +14,7 @@ complaint until residents confirm the fix.
 - **One feed per hostel**, sorted by Hot, New or Top. One upvote per resident.
 - **Quick reports:** a photo, a place from short lists, a few details.
 - **3D building:** open any floor to see its rooms, washrooms, coolers and lifts, with open complaints marked.
-- **Deadlines:** each complaint has one, and late ones escalate from the caretaker up to the dean.
+- **Deadlines:** each complaint has one, and late ones escalate from the caretaker to the warden, then the chief warden.
 - **Residents confirm repairs:** two confirmations verify a fix; two "still broken" reports reopen it.
 - **Staff tools:** a work queue, duplicate merging, room moves and hostel-wide metrics.
 
