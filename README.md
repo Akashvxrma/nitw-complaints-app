@@ -38,6 +38,7 @@ complaint until residents confirm the fix.
 - Nothing is readable without signing in, and residents see only their own hostel.
 - Other residents never see the room number on a bedroom complaint, only the zone or block and the floor.
 - Shared-place complaints can be anonymous. Bedroom complaints cannot, because the room would give the reporter away.
+- Anyone can delete their account in the app. Their reports stay without their name.
 - Faces are blurred on the device where they are detected, and reporters check each photo before sending.
 
 Details and known limits: [`SECURITY.md`](SECURITY.md).
@@ -76,14 +77,13 @@ plan is public. Outlines © OpenStreetMap contributors (ODbL).
 | `packages/shared` | Zod schemas, types and the hostel registry |
 | `blender` | Python scripts that build the 3D models from the registry |
 
-[Architecture and rules](docs/architecture.md) · [API contract](docs/api-contract.md) · [Code map](docs/project-map.md) ·
+[Architecture and rules](docs/architecture.md) · [API contract](docs/api-contract.md) · [Code map](docs/project-map.md) · [Deploying](docs/deploy.md) ·
 [Building sources](docs/hostel-research.md) · [3D models](blender/README.md)
 
 ## Before real students use it
 
-1. Check door numbers, single and double rooms, and which wing is which with the hostel office.
-2. Create the Google client, Turnstile widget, D1 database and R2 bucket; fill in `apps/api/wrangler.jsonc` and the secrets.
-3. Replace the placeholder contacts in Admin, and appoint the first admin with `pnpm admin:grant-role`.
+[`docs/deploy.md`](docs/deploy.md) takes it online step by step and ends with the checks that need people: the hostel office must confirm
+door numbers, beds and contacts. The contacts come from public NITW pages ([`docs/contact-sources.md`](docs/contact-sources.md)).
 
 ## Contributing and license
 

@@ -7,6 +7,7 @@ import { STATUS_WORDS } from '../../components/status-words';
 import { apiBaseUrl } from '../../lib/api-client';
 import { userMessage } from '../../lib/errors';
 import { toast } from '../../lib/toast';
+import { fileOf } from '../issue/Evidence';
 import { InlineConfirm } from './InlineConfirm';
 import { useModerate } from './queries';
 import { ARCHIVE_WORDS, FLAG_WORDS } from './rules';
@@ -57,8 +58,8 @@ export function ModerationCard({ item, leaving }: { item: ModerationItem; leavin
         <div className="admin-media">
           {item.evidence.map((e) =>
             isVideoType(e.mediaType)
-              ? <video key={e.url} src={new URL(e.url, apiBaseUrl).href} controls preload="metadata" />
-              : <img key={e.url} src={new URL(e.url, apiBaseUrl).href} alt={`${e.phase} evidence`} />,
+              ? <video key={fileOf(e.url)} src={new URL(e.url, apiBaseUrl).href} controls preload="metadata" />
+              : <img key={fileOf(e.url)} src={new URL(e.url, apiBaseUrl).href} alt={`${e.phase} evidence`} />,
           )}
         </div>
       )}
