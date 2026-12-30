@@ -6,7 +6,7 @@ export async function getTurnstileToken(): Promise<string | undefined> {
   if (!sitekey) return undefined;
   await loadScript(TURNSTILE_SRC);
   const turnstile = window.turnstile;
-  if (!turnstile) return undefined;
+  if (!turnstile) throw new Error('The bot check did not load. Try again.');
   const holder = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'turnstile-float' }));
   let widget: string | undefined;
   try {
@@ -18,6 +18,12 @@ export async function getTurnstileToken(): Promise<string | undefined> {
         callback: (token) => {
           clearTimeout(timer);
           resolve(token);
+        },
+        // Told at once instead of after 30 seconds. True means handled, so Cloudflare does not log it again.
+        'error-callback': () => {
+          clearTimeout(timer);
+          reject(new Error('The bot check did not work. Check your connection and try again.'));
+          return true;
         },
       });
     });

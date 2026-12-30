@@ -4,6 +4,8 @@ import { useState, type CSSProperties } from 'react';
 import { apiBaseUrl } from '../../lib/api-client';
 
 const href = (url: string) => new URL(url, apiBaseUrl).href;
+/** The address is signed again on every refresh; the file it names is not. As a key it keeps a playing video playing. */
+export const fileOf = (url: string) => url.split('?')[0]!;
 const PHASE_LABEL = { BEFORE: 'Before', OBSERVATION: 'Added later', AFTER: 'After' } as const;
 
 /** FR-15: once an AFTER photo exists, BEFORE and AFTER share one frame with a draggable divider. */
@@ -66,7 +68,7 @@ export function EvidencePanel({ evidence, hidden = false }: { evidence: Evidence
       {compared && <div className="compare-ground"><CompareSlider before={before} after={after} /></div>}
       {compared && <p className="hint">Slide across the picture to compare before and after.</p>}
       {lead && <Media item={lead} />}
-      {others.length > 0 && <div className="prints-row">{others.map((e) => <Media key={e.url} item={e} />)}</div>}
+      {others.length > 0 && <div className="prints-row">{others.map((e) => <Media key={fileOf(e.url)} item={e} />)}</div>}
     </section>
   );
 }
